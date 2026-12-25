@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Chapters 7-9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#12141b;--card:#1b1e28;--bd:#2c3140;--tx:#eef0f6;--mut:#9aa1b4;--ac:#6d7cff;--acb:#262c4d;--ok:#22c55e;--okb:#12321f;--no:#ef4444;--nob:#3a1a1d}
+@media (prefers-color-scheme:light){:root{--bg:#f3f4f8;--card:#fff;--bd:#d9dce6;--tx:#171a24;--mut:#667085;--ac:#4f5bd5;--acb:#e6e8fb;--okb:#dcfce7;--nob:#fee2e2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding:18px 14px 40px}
+.card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px 20px 24px}
+.top{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:12px;direction:ltr}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:6px;transition:width .3s}
+.qe{font-size:21px;font-weight:700;direction:ltr;text-align:left}
+.qa{font-size:19px;color:var(--mut);direction:rtl;text-align:right;margin:6px 0 20px}
+.o{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:14px 16px;border:2px solid var(--bd);border-radius:18px;background:transparent;color:var(--tx);font:inherit;font-size:18px;text-align:left;direction:ltr;cursor:pointer}
+.o:active:not(:disabled){border-color:var(--ac)}
+.o:disabled{cursor:default}
+.l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acb);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.o.ok{border-color:var(--ok);background:var(--okb)}
+.o.no{border-color:var(--no);background:var(--nob)}
+.big{text-align:center;font-size:44px;font-weight:800;margin:6px 0}
+.sub{text-align:center;color:var(--mut);margin-bottom:18px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-size:16px;cursor:pointer}
+.rv{border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:14px}
+.rv .e{direction:ltr;text-align:left;font-weight:600}
+.rv .a{direction:rtl;text-align:right;color:var(--mut);margin-bottom:8px}
+.rv div{margin-top:6px;font-size:15px}
+.rv .w{color:var(--no)}.rv .g{color:var(--ok)}
+.rv .x{direction:rtl;text-align:right}
+h3{margin:22px 0 0;font-size:18px}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+// اختيار من متعدد: [سؤال، صحيح، ترجمة، شرح، خطأ1، سبب1، خطأ2، سبب2، خطأ3، سبب3]
+// صح/خطأ: [عبارة، True أو False، ترجمة العبارة، شرح، الخيار الآخر، سببه]
+const D=[
+["In a book reference, how is the title of the book written?","Italicized, with only the first word of the title and subtitle capitalized (plus proper nouns).","بخط مائل، ويُكتب بحرف كبير الحرف الأول فقط من العنوان والعنوان الفرعي (إضافة إلى الأسماء العلم).","مثال: 1912: The Year the World Discovered Antarctica.","In quotation marks, with all major words capitalized.","خطأ: لا تُستخدم علامات اقتباس لعنوان الكتاب.","Underlined, with every word capitalized.","خطأ: لا تُكتب كل الكلمات بحرف كبير.","In plain text, all in capital letters.","خطأ: العنوان يكون مائلاً وليس بحروف كبيرة كلها."],
+["In a book reference, the author is listed with the surname first, followed by the initials of the given names.","True","يُذكر المؤلف باسم العائلة أولاً ثم الأحرف الأولى من بقية الأسماء.","مثال: Turney, C. (2013).","False","خطأ: العبارة صحيحة، هكذا يُكتب المؤلف."],
+["In the publisher’s name, the words Publishing, Company, and Inc. are kept in the reference.","False","تبقى كلمات Publishing وCompany وInc. في اسم الناشر.","العبارة خاطئة: تُحذف هذه الكلمات ويُكتب الاسم الكامل بدونها، مثل Pearson Longman.","True","خطأ: هذه الكلمات تُحذف من اسم الناشر."],
+["In a reference to part of a book (a chapter), how is the editor’s name written?","In normal order, preceded by In and followed by (Ed.) or (Eds.).","بالترتيب العادي، مسبوقاً بكلمة In ومتبوعاً بـ (Ed.) أو (Eds.).","مثال: In N. Berlatsky (Ed.). At issue series.","With the surname first and no abbreviation.","خطأ: اسم المحرر يُكتب بالترتيب العادي.","It is omitted from the reference.","خطأ: يجب ذكر المحرر.","It is placed before the author’s name.","خطأ: يأتي بعد عنوان الفصل."],
+["In a journal reference, how is the title of the article written?","Without quotation marks, with only the first word and proper nouns capitalized.","بدون علامات اقتباس، ويُكتب بحرف كبير الحرف الأول من الكلمة الأولى والأسماء العلم فقط.","أما اسم المجلة فيُكتب بخط مائل وبحروف كبيرة لكل الكلمات الرئيسية.","In quotation marks, with all words capitalized.","خطأ: لا تُستخدم علامات اقتباس.","Italicized, with all major words capitalized.","خطأ: هذا هو شكل اسم المجلة وليس المقال.","In capital letters only.","خطأ: لا تُكتب كل الحروف كبيرة."],
+["In a periodical reference, what does “volume” refer to?","The number of years the publication has been circulated.","عدد السنوات التي صدرت فيها الدورية.","الـ volume يتعلق بالسنوات، أما الـ issue فبعدد الإصدارات في السنة.","How many times it was published during that year.","خطأ: هذا تعريف issue.","The number of pages in the article.","خطأ: الصفحات تُذكر في النهاية بشكل مستقل.","The number of authors.","خطأ: لا علاقة له بعدد المؤلفين."],
+["In a periodical reference, what does “issue” refer to?","How many times the periodical has been published during that year.","عدد المرات التي صدرت فيها الدورية خلال تلك السنة.","في المثال: 37(4) أي المجلد 37 والعدد 4.","The number of years the publication has been circulated.","خطأ: هذا تعريف volume.","The range of pages of the article.","خطأ: الصفحات منفصلة عن العدد.","The city of the publisher.","خطأ: المدينة تخص الكتب."],
+["In a journal reference, page numbers are preceded by “p.” or “pp.”","False","تُسبق أرقام الصفحات في مرجع المجلة بالرمز p. أو pp.","العبارة خاطئة: تُكتب أرقام الصفحات مجردة مثل 132–172.","True","خطأ: لا تُستخدم p. أو pp. في المجلات العلمية."],
+["For a weekly or fortnightly magazine, which date details are given?","Year, month (not abbreviated), and the specific day.","السنة والشهر غير مختصر واليوم تحديداً.","اليوم يُذكر للمجلات الأسبوعية وكل أسبوعين فقط.","Year only.","خطأ: المطلوب أكثر من السنة.","Abbreviated month and year only.","خطأ: الشهر لا يُختصر ويلزم اليوم.","The volume number only.","خطأ: الـ volume ليس تاريخاً."],
+["A fortnightly magazine is published every two weeks.","True","المجلة التي تصدر كل أسبوعين تُسمى fortnightly.","لذلك يُذكر اليوم المحدد في مرجعها.","False","خطأ: العبارة صحيحة."],
+["How is an abstract written when it is the cited source?","The word [Abstract] is placed in brackets after the title.","تُكتب كلمة [Abstract] بين قوسين مربعين بعد العنوان.","مثال: ... before first reproduction [Abstract]. Oecologia, 172.","It is cited without any label, like a full article.","خطأ: يجب التنبيه أنه ملخص.","No citation is needed for an abstract.","خطأ: كل مصدر يُوثق.","The word is placed in the footnote only.","خطأ: تظهر في المرجع نفسه."],
+["In a report reference such as Gorman (2013), what follows the title?","The report number in parentheses, then the place and the publisher.","رقم التقرير بين قوسين، ثم المكان والناشر.","مثال: Reporting insurance fraud (No. 20132). Hartford, CT: Insurance Institute.","The journal volume.","خطأ: التقرير ليس مجلة.","The editor’s name.","خطأ: المحرر يخص أجزاء الكتب.","Only the page numbers.","خطأ: يُذكر رقم التقرير والناشر."],
+["Which stage of report writing is described as the most important?","Stage one: understanding the report brief.","المرحلة الأولى: فهم تعليمات التقرير.","يجب أن تفهم الغرض ومن القارئ، وتسأل إن لم يتضح شيء.","Writing the report.","خطأ: الكتابة المرحلة الخامسة.","Gathering information.","خطأ: تأتي بعد فهم التعليمات.","Presentation.","خطأ: هي المرحلة الأخيرة."],
+["Careful planning and allocating time for each stage is the key to writing an effective report.","True","التخطيط الجيد وتوزيع الوقت على المراحل هو مفتاح كتابة تقرير فعّال.","ويجب ترك وقت للمراجعة النهائية.","False","خطأ: العبارة صحيحة."],
+["What is the focus of stage two?","Gathering and selecting relevant information.","جمع المعلومات ذات الصلة واختيارها.","تُقيَّم الملاءمة بالرجوع إلى تعليمات التقرير.","Organizing the material in a logical order.","خطأ: هذه المرحلة الثالثة.","Analyzing conclusions and limitations.","خطأ: هذه المرحلة الرابعة.","Proofreading spelling and grammar.","خطأ: هذه مرحلة العرض."],
+["In stage two, you may select any information without referring to the report brief.","False","في المرحلة الثانية يمكن اختيار أي معلومات دون الرجوع إلى تعليمات التقرير.","العبارة خاطئة: يجب الاستمرار في الرجوع إلى التعليمات لتحديد الملائم.","True","خطأ: الرجوع للتعليمات ضروري."],
+["What happens in stage three?","Organizing the material: deciding what to include and in what sequence.","تنظيم المادة: تحديد ما يُضمَّن وبأي ترتيب.","تُجمع النقاط المتصلة ببعضها في أقسام.","Writing the first draft.","خطأ: المرحلة الخامسة.","Reviewing and redrafting.","خطأ: المرحلة السادسة.","Gathering literature.","خطأ: المرحلة الثانية."],
+["In stage three, grouping together related points may form:","Sections or chapters.","أقساماً أو فصولاً.","ثم تُرتَّب بشكل منطقي سهل المتابعة.","The appendices only.","خطأ: الملاحق ليست المقصودة.","The reference list.","خطأ: المراجع قسم ثابت.","The abstract.","خطأ: الملخص يُكتب في النهاية."],
+["Information that is not directly relevant to the report should be cut during organization.","True","يجب حذف المعلومات غير المرتبطة مباشرة بالتقرير.","نرجع دائماً إلى تعليمات التقرير للحكم على الصلة.","False","خطأ: العبارة صحيحة."],
+["What does stage four (analyzing your material) require?","Considering conclusions, limitations in the evidence, and conflicts between pieces of evidence.","النظر في الاستنتاجات، وحدود الأدلة، والتعارض بين الأدلة.","قبل الكتابة، تُدوَّن الملاحظات وتُربط الأدلة بالمشكلة.","Copying information as it is.","خطأ: العرض وحده لا يكفي.","Choosing the font and layout.","خطأ: هذا يخص العرض.","Numbering the sections.","خطأ: هذا من مرحلة العرض."],
+["It is enough to simply present the information you have gathered without relating it to the problem in the report brief.","False","يكفي عرض المعلومات المجمّعة دون ربطها بالمشكلة المذكورة في تعليمات التقرير.","العبارة خاطئة: يجب ربط المعلومات بالمشكلة أو القضية.","True","خطأ: لا يكفي العرض."],
+["Which stage is when you write the first draft of the report?","Stage five: writing the report.","المرحلة الخامسة: كتابة التقرير.","تكتب المسودة الأولى بعد تنظيم المادة في أقسام وعناوين.","Stage six: reviewing and redrafting.","خطأ: المراجعة بعد المسودة.","Stage seven: presentation.","خطأ: العرض في النهاية.","Stage three: organizing.","خطأ: التنظيم قبل الكتابة."],
+["You may find it easier to write the summary and contents page at the end.","True","قد يكون أسهل كتابة الملخص وصفحة المحتويات في النهاية.","لأنك حينها تعرف ما تضمنه التقرير فعلاً.","False","خطأ: العبارة صحيحة."],
+["Which writing style is recommended when writing the report?","Direct and precise, avoiding waffle.","أسلوب مباشر ودقيق مع تجنب الحشو.","وتُكتب الفصول والأقسام والفقرات ببنية واضحة.","Long and descriptive.","خطأ: الإطالة تضعف التقرير.","Informal and conversational.","خطأ: التقرير يتطلب أسلوباً مهنياً.","Full of complicated technical vocabulary.","خطأ: المطلوب الوضوح."],
+["Which is the correct structure for a chapter, section, or paragraph?","Introduce the main idea; explain and define key terms; present evidence; comment on evidence; conclude by showing significance or linking to the next part.","تقديم الفكرة الرئيسة، ثم الشرح وتعريف المصطلحات، ثم الأدلة، ثم التعليق عليها، ثم الخاتمة بإبراز الأهمية أو الربط بالجزء التالي.","هذه البنية تنطبق على الفصل والقسم والفقرة.","Present evidence; introduce the main idea; explain; conclude; comment.","خطأ: الفكرة الرئيسة تأتي أولاً.","Conclude; introduce the idea; present evidence; explain; comment.","خطأ: الخاتمة في النهاية.","Comment on evidence; introduce the idea; define terms; conclude; present evidence.","خطأ: التعليق يأتي بعد الدليل."],
+["Which stage includes taking a break before reviewing your first draft?","Stage six: reviewing and redrafting.","المرحلة السادسة: المراجعة وإعادة الصياغة.","الاستراحة تساعد على رؤية المسودة بعين جديدة.","Stage two: gathering information.","خطأ: لا علاقة لها بالمراجعة.","Stage five: writing the report.","خطأ: هي قبل المراجعة.","Stage seven: presentation.","خطأ: العرض بعد المراجعة."],
+["When reviewing, try to read the draft from the perspective of the reader.","True","عند المراجعة، حاول قراءة المسودة من منظور القارئ.","اسأل: هل البنية واضحة والنقاط مدعومة بأدلة؟","False","خطأ: العبارة صحيحة."],
+["Which tasks belong to stage seven (presentation)?","Checking wording, format, consistent numbering, acknowledged sources, and proofreading.","التحقق من الصياغة والتنسيق وتوحيد الترقيم وتوثيق المصادر والتدقيق اللغوي.","كل ذلك بعد الرضا عن المحتوى والبنية.","Gathering more information.","خطأ: تتم في مرحلة سابقة.","Planning the time for each stage.","خطأ: هذا من الإعداد.","Analyzing conflicting evidence.","خطأ: هذه المرحلة الرابعة."],
+["Proofreading more than once has no value; once is always enough.","False","التدقيق أكثر من مرة لا فائدة منه، ومرة واحدة تكفي دائماً.","العبارة خاطئة: إن اتسع الوقت يُنصح بالتدقيق أكثر من مرة لأن الأخطاء تترك انطباعاً سيئاً.","True","خطأ: يُنصح بالتكرار."],
+["Which stage comes immediately before the presentation stage?","Reviewing and redrafting.","المراجعة وإعادة الصياغة.","بعد الرضا عن إعادة الصياغة ننتقل إلى العرض.","Writing the report.","خطأ: بعدها المراجعة.","Analyzing the material.","خطأ: قبل الكتابة.","Organizing the material.","خطأ: المرحلة الثالثة."],
+["What is an illustration?","A graphic or image that conveys information or a message.","رسم أو صورة تنقل معلومة أو رسالة.","تشمل الصور الفوتوغرافية والرسوم الخطية والجداول.","Only a table of numbers.","خطأ: الجداول نوع واحد.","A paragraph explaining a figure.","خطأ: النص ليس توضيحاً.","A photo only.","خطأ: الصور نوع واحد."],
+["What are the three categories of illustrations in technical documents?","Photographs, line art, and tables.","صور فوتوغرافية، رسوم خطية، وجداول.","الرسوم الخطية تشمل الرسوم البيانية والمخططات والرسومات.","Photographs, paintings, and maps.","خطأ: ليست الفئات المذكورة.","Charts, graphs, and equations.","خطأ: المعادلات ليست فئة.","Drawings, videos, and tables.","خطأ: الفيديو ليس منها."],
+["A well-designed table or graph can present on one page what might need ten pages of text. Which reason for using illustrations is this?","Easier interpretation of information.","تسهيل تفسير المعلومات.","الجداول والرسوم البيانية ضرورية عند عرض كميات كبيرة من المعلومات.","Interest (giving a visual break).","خطأ: هذا لتحسين الجاذبية والقراءة.","Clarification of an assembly.","خطأ: هذا للتوضيح والتبسيط.","Speed of photography.","خطأ: ليس سبباً مذكوراً."],
+["All numbered illustrations must be referred to in the text body.","True","يجب الإشارة في المتن إلى كل التوضيحات المرقمة.","ويُرقّم الشكل والجدول بتسلسل ذكرهما في النص.","False","خطأ: العبارة صحيحة."],
+["A well-designed illustration cannot communicate content without words.","False","لا يمكن لتوضيح جيد التصميم أن ينقل المحتوى دون كلمات.","العبارة خاطئة: التوضيح الجيد قد ينقل المحتوى بدون كلمات.","True","خطأ: بإمكانه ذلك."],
+["Which term is used to refer to any graphic, photo, or piece of artwork?","Figure","الشكل (Figure).","يُستخدم Table للأشكال الجدولية.","Table","خطأ: Table للجداول.","Chart","خطأ: ليس المصطلح المقصود للإشارة.","Exhibit","خطأ: ليس المصطلح المعتمد."],
+["Photographs can be captured only as digital files.","False","يمكن التقاط الصور رقمياً فقط.","العبارة خاطئة: هناك خياران، فيلم silver-halide أو ملفات رقمية.","True","خطأ: الفيلم خيار أيضاً."],
+["What are the two media choices for capturing photographs?","Silver-halide film or digital files.","فيلم هاليد الفضة أو الملفات الرقمية.","كلاهما يمكن أن يكون بالأبيض والأسود أو ملوناً.","Paper or digital files.","خطأ: الورق ليس وسيط التقاط.","Film or paintings.","خطأ: الرسم ليس تصويراً.","Charts or film.","خطأ: المخططات رسوم لا صور."],
+["What does the file extension .jpg stand for?","Joint Photographic Experts Group (JPEG).","مجموعة خبراء التصوير المشتركة.","ومن الامتدادات الأخرى .tif و.gif و.eps.","Graphics Interchange Format.","خطأ: هذا هو .gif.","Tagged Image File Format.","خطأ: هذا هو .tif.","Encapsulated PostScript.","خطأ: هذا هو .eps."],
+["What does the file extension .tif stand for?","Tagged Image File Format (TIFF).","صيغة ملف الصور الموسومة.","هي صيغة قياسية للصور في التطبيقات الحاسوبية.","Joint Photographic Experts Group.","خطأ: هذا هو .jpg.","Graphics Interchange Format.","خطأ: هذا هو .gif.","Any document in Microsoft Word.","خطأ: هذا هو .doc."],
+["Color should be used in illustrations only when color adds value.","True","يُستخدم اللون في التوضيحات فقط عندما يضيف قيمة.","وإلا كان إضافة غير ضرورية.","False","خطأ: العبارة صحيحة."],
+["What is a schematic?","A simplified sketch of a process or object that is not dimensionally accurate.","رسم مبسّط لعملية أو جسم وليس دقيق الأبعاد.","يعرض مفهوم الجهاز ويسهل رؤية ما يحدث أكثر من صورته.","An exact photo of a device.","خطأ: السكيماتيك رسم مبسّط.","A pie chart of revenue sources.","خطأ: هذا مخطط دائري.","A table of numbers.","خطأ: الجدول نوع آخر."],
+["How do charts differ from graphs?","Charts are less mathematical and usually used for business information; graphs present trends and scientific information.","المخططات أقل رياضية وتُستخدم للمعلومات التجارية، والرسوم البيانية تعرض الاتجاهات والمعلومات العلمية.","وقد لا تصلح المخططات لإظهار الاتجاهات.","Charts present scientific trends, and graphs present business data.","خطأ: هذا عكس الصحيح.","Charts always use independent and dependent variables.","خطأ: هذه سمة الرسوم البيانية.","There is no difference between them.","خطأ: بينهما فرق."],
+["What is a pie chart best used for?","Showing the relative portions of a whole.","إظهار النسب النسبية لأجزاء الكل.","مثل مصادر الإيرادات والمصروفات.","Showing trends over time.","خطأ: هذا للرسوم البيانية.","Showing distribution of a large amount of data.","خطأ: هذا للهستوغرام.","Showing project tasks and dates.","خطأ: هذا للخط الزمني."],
+["What do organization charts show?","Department personnel or functions.","أفراد الأقسام أو وظائفها.","مفيدة جداً في التواصل التقني.","Project deadlines.","خطأ: هذا للخط الزمني.","The distribution of data.","خطأ: هذا للهستوغرام.","The assembly of a device.","خطأ: هذا للرسم التوضيحي."],
+["Timelines are helpful in documents relating to:","Project management, showing tasks, who does them, and by when.","إدارة المشاريع، وتوضح المهام ومن ينفذها ومتى.","تفصّل المهام والمسؤوليات والمواعيد.","Showing sources of revenue.","خطأ: هذا للمخطط الدائري.","Showing a normal distribution.","خطأ: هذا للهستوغرام.","Showing department personnel.","خطأ: هذا للمخطط التنظيمي."],
+["In a figure or table, the number is placed after the caption or title.","False","يُوضع رقم الشكل أو الجدول بعد العنوان.","العبارة خاطئة: يسبق الرقم العنوان، مثل Figure 1 وTable 1.","True","خطأ: الرقم قبل العنوان."],
+["Which illustration shows the distribution of a large amount of data, such as hole sizes in a thousand identical parts?","Histogram","الهستوغرام (المدرّج التكراري).","وهو شكل من أشكال المخططات الشريطية، ويفيد في معرفة هل البيانات موزعة توزيعاً طبيعياً.","Pie chart","خطأ: يعرض نسب الكل فقط.","Organization chart","خطأ: يعرض الأفراد أو الوظائف.","Timeline","خطأ: يعرض المهام والمواعيد."],
+["On a graph, how are the variables usually plotted?","The independent variable horizontally and the dependent variable vertically.","المتغير المستقل أفقياً والتابع رأسياً.","هذا هو الوضع المعتاد في الرسوم البيانية.","The independent variable vertically and the dependent horizontally.","خطأ: هذا عكس المعتاد.","Both variables on the horizontal axis.","خطأ: لكل متغير محور.","Neither variable is plotted.","خطأ: الرسم يرسم المتغيرين."],
+["Which is NOT a recommendation for graph readability and clarity?","Plot as many variables as possible on the same graph.","ارسم أكبر عدد من المتغيرات على الرسم نفسه.","الصحيح عدم رسم متغيرات كثيرة حتى لا تخفي الخطوط بعضها.","Enclose the graph within a border.","خطأ في الاختيار: هذه توصية صحيحة.","Label the vertical axis vertically and the horizontal axis horizontally.","خطأ في الاختيار: هذه توصية صحيحة.","Avoid plotting complex functions that are hard to interpret.","خطأ في الاختيار: هذه توصية صحيحة."]
+];
+// ترجمة السؤال والخيارات الخاطئة لأسئلة الاختيار من متعدد: [سؤال، خطأ1، خطأ2، خطأ3]
+const AR={
+1:["في مرجع الكتاب، كيف يُكتب عنوان الكتاب؟","بين علامتي اقتباس، مع كتابة الكلمات الرئيسية كلها بحرف كبير.","بخط تحته خط، مع كتابة كل كلمة بحرف كبير.","نص عادي بالحروف الكبيرة كلها."],
+4:["في مرجع جزء من كتاب (فصل)، كيف يُكتب اسم المحرر؟","باسم العائلة أولاً وبدون اختصار.","يُحذف من المرجع.","يوضع قبل اسم المؤلف."],
+5:["في مرجع مجلة علمية، كيف يُكتب عنوان المقال؟","بين علامتي اقتباس، مع كتابة كل الكلمات بحرف كبير.","بخط مائل، مع كتابة الكلمات الرئيسية كلها بحرف كبير.","بالحروف الكبيرة فقط."],
+6:["في مرجع دورية، ماذا يعني «volume»؟","عدد المرات التي صدرت فيها خلال تلك السنة.","عدد صفحات المقال.","عدد المؤلفين."],
+7:["في مرجع دورية، ماذا يعني «issue»؟","عدد السنوات التي صدرت فيها الدورية.","نطاق صفحات المقال.","مدينة الناشر."],
+9:["بالنسبة لمجلة أسبوعية أو نصف شهرية، ما تفاصيل التاريخ المطلوبة؟","السنة فقط.","الشهر مختصراً والسنة فقط.","رقم المجلد فقط."],
+11:["كيف يُكتب الملخص عندما يكون هو المصدر المقتبس؟","يُوثق بلا أي إشارة، مثل مقال كامل.","لا حاجة إلى توثيق الملخص.","تُوضع الكلمة في الحاشية فقط."],
+12:["في مرجع تقرير مثل Gorman (2013)، ماذا يأتي بعد العنوان؟","مجلد المجلة.","اسم المحرر.","أرقام الصفحات فقط."],
+13:["أي مرحلة من كتابة التقرير توصف بأنها الأهم؟","كتابة التقرير.","جمع المعلومات.","العرض."],
+15:["ما محور المرحلة الثانية؟","تنظيم المادة بترتيب منطقي.","تحليل الاستنتاجات وحدود الأدلة.","تدقيق الإملاء والقواعد."],
+17:["ماذا يحدث في المرحلة الثالثة؟","كتابة المسودة الأولى.","المراجعة وإعادة الصياغة.","جمع الأدبيات."],
+18:["في المرحلة الثالثة، تجميع النقاط المتصلة قد يكوّن:","الملاحق فقط.","قائمة المراجع.","الملخص."],
+20:["ماذا تتطلب المرحلة الرابعة (تحليل المادة)؟","نسخ المعلومات كما هي.","اختيار الخط والتنسيق.","ترقيم الأقسام."],
+22:["في أي مرحلة تكتب المسودة الأولى للتقرير؟","المرحلة السادسة: المراجعة وإعادة الصياغة.","المرحلة السابعة: العرض.","المرحلة الثالثة: التنظيم."],
+24:["أي أسلوب كتابة يُنصح به عند كتابة التقرير؟","طويل ووصفي.","غير رسمي ومحادثي.","مليء بالمفردات التقنية المعقدة."],
+25:["ما البنية الصحيحة للفصل أو القسم أو الفقرة؟","عرض الدليل؛ تقديم الفكرة الرئيسة؛ الشرح؛ الخاتمة؛ التعليق.","الخاتمة؛ تقديم الفكرة؛ عرض الدليل؛ الشرح؛ التعليق.","التعليق على الدليل؛ تقديم الفكرة؛ تعريف المصطلحات؛ الخاتمة؛ عرض الدليل."],
+26:["أي مرحلة تتضمن أخذ استراحة قبل مراجعة المسودة الأولى؟","المرحلة الثانية: جمع المعلومات.","المرحلة الخامسة: كتابة التقرير.","المرحلة السابعة: العرض."],
+28:["أي مهام تنتمي إلى المرحلة السابعة (العرض)؟","جمع مزيد من المعلومات.","تخطيط وقت كل مرحلة.","تحليل الأدلة المتعارضة."],
+30:["أي مرحلة تأتي مباشرة قبل مرحلة العرض؟","كتابة التقرير.","تحليل المادة.","تنظيم المادة."],
+31:["ما التوضيح (illustration)؟","جدول أرقام فقط.","فقرة تشرح شكلاً.","صورة فوتوغرافية فقط."],
+32:["ما الفئات الثلاث للتوضيحات في الوثائق التقنية؟","صور فوتوغرافية ولوحات وخرائط.","مخططات ورسوم بيانية ومعادلات.","رسومات ومقاطع فيديو وجداول."],
+33:["يمكن لجدول أو رسم بياني جيد التصميم أن يعرض في صفحة واحدة ما قد يحتاج عشر صفحات من النص. أي سبب من أسباب استخدام التوضيحات هذا؟","الاهتمام (إعطاء استراحة بصرية).","توضيح التجميع.","سرعة التصوير."],
+36:["أي مصطلح يُستخدم للإشارة إلى أي رسم أو صورة أو عمل فني؟","جدول","مخطط","معروض"],
+38:["ما وسيطا التقاط الصور الفوتوغرافية؟","الورق أو الملفات الرقمية.","الفيلم أو اللوحات.","المخططات أو الفيلم."],
+39:["ماذا يعني الامتداد .jpg؟","صيغة تبادل الرسوميات.","صيغة ملف الصور الموسومة.","بوستسكريبت المغلّف."],
+40:["ماذا يعني الامتداد .tif؟","مجموعة خبراء التصوير المشتركة.","صيغة تبادل الرسوميات.","أي مستند في مايكروسوفت وورد."],
+42:["ما المخطط التخطيطي (schematic)؟","صورة دقيقة لجهاز.","مخطط دائري لمصادر الإيرادات.","جدول أرقام."],
+43:["كيف تختلف المخططات (charts) عن الرسوم البيانية (graphs)؟","المخططات تعرض الاتجاهات العلمية، والرسوم البيانية تعرض البيانات التجارية.","المخططات تستخدم دائماً متغيراً مستقلاً وتابعاً.","لا فرق بينهما."],
+44:["فيمَ يُستخدم المخطط الدائري على أفضل وجه؟","إظهار الاتجاهات عبر الزمن.","إظهار توزيع كمية كبيرة من البيانات.","إظهار مهام المشروع وتواريخه."],
+45:["ماذا تُظهر المخططات التنظيمية؟","المواعيد النهائية للمشروع.","توزيع البيانات.","تجميع جهاز."],
+46:["تفيد الخطوط الزمنية في الوثائق المتعلقة بـ:","إظهار مصادر الإيرادات.","إظهار توزيع طبيعي.","إظهار أفراد الأقسام."],
+48:["أي توضيح يُظهر توزيع كمية كبيرة من البيانات، مثل أحجام الثقوب في ألف قطعة متطابقة؟","مخطط دائري","مخطط تنظيمي","خط زمني"],
+49:["في الرسم البياني، كيف تُرسم المتغيرات عادة؟","المتغير المستقل رأسياً والتابع أفقياً.","المتغيران على المحور الأفقي.","لا يُرسم أي من المتغيرين."],
+50:["أي مما يلي ليس توصية لوضوح الرسوم البيانية وقابليتها للقراءة؟","أحِط الرسم البياني بإطار.","سمِّ المحور الرأسي رأسياً والمحور الأفقي أفقياً.","تجنب رسم الدوال المعقدة التي يصعب تفسيرها."]
+};
+const CH=[[1,12,"المحاضرة 7: أنواع المصادر"],[13,30,"المحاضرة 8: مراحل الكتابة الفنية"],[31,50,"المحاضرة 9: استخدام التوضيحات"]];
+
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tl=x=>x==="True"?"صح":"خطأ";
+let order,idx,score,log;
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function opts(no){
+  const d=D[no-1],tf=d.length===6,A=AR[no];
+  const R={t:d[1],r:1,a:tf?tl(d[1]):d[2]};
+  if(tf){const W={t:d[4],y:d[5],a:tl(d[4])};return d[1]==="True"?[R,W]:[W,R]}
+  return shuf([R,{t:d[4],y:d[5],a:A[1]},{t:d[6],y:d[7],a:A[2]},{t:d[8],y:d[9],a:A[3]}]);
+}
+function start(sq){order=[...Array(D.length).keys()].map(i=>i+1);if(sq)order=shuf(order);idx=0;score=0;log=[];render()}
+function top(left,right){const t=mk("div","top");t.appendChild(mk("span","",left));t.appendChild(mk("span","",right));return t}
+function render(){
+  const app=$("app");app.innerHTML="";const N=order.length;
+  if(idx>=N)return finish();
+  const no=order[idx],d=D[no-1],tf=d.length===6,os=opts(no);
+  app.appendChild(top("Question "+(idx+1)+" / "+N+" — السؤال "+(idx+1)+" من "+N,"Score — "+score+" :النتيجة"));
+  const bar=mk("div","bar"),fill=mk("i");fill.style.width=(idx/N*100)+"%";bar.appendChild(fill);app.appendChild(bar);
+  app.appendChild(mk("div","qe",(idx+1)+". "+(tf?"True or False: ":"")+d[0]));
+  app.appendChild(mk("div","qa",tf?"صح أم خطأ: "+d[2]:AR[no][0]));
+  const bs=os.map((o,i)=>{
+    const b=mk("button","o");b.appendChild(mk("span","l","ABCD"[i]));b.appendChild(mk("span","",o.t+" — "+o.a));
+    b.onclick=()=>{
+      bs.forEach((x,j)=>{x.disabled=true;if(os[j].r)x.classList.add("ok")});
+      if(o.r)score++;else b.classList.add("no");
+      log.push({no,o,os});
+      setTimeout(()=>{idx++;render()},700);
+    };
+    app.appendChild(b);return b;
+  });
+  window.scrollTo(0,0);
+}
+function finish(){
+  const app=$("app"),N=order.length;app.innerHTML="";
+  app.appendChild(top("Finished — انتهى الاختبار","Score — "+score+" / "+N));
+  const bar=mk("div","bar"),fill=mk("i");fill.style.width="100%";bar.appendChild(fill);app.appendChild(bar);
+  app.appendChild(mk("div","big",Math.round(score/N*100)+"%"));
+  app.appendChild(mk("div","sub","النتيجة: "+score+" من "+N));
+  const bt=mk("div","btns");
+  const b1=mk("button","b","إعادة الاختبار");b1.onclick=()=>start(false);
+  const b2=mk("button","b","خلط الأسئلة وإعادة");b2.onclick=()=>start(true);
+  bt.appendChild(b1);bt.appendChild(b2);app.appendChild(bt);
+  const wrong=log.filter(x=>!x.o.r);
+  app.appendChild(mk("h3","",wrong.length?"مراجعة الأخطاء ("+wrong.length+")":"ممتاز! لا توجد أخطاء"));
+  wrong.forEach(x=>{
+    const d=D[x.no-1],tf=d.length===6,R=x.os.find(o=>o.r),r=mk("div","rv");
+    r.appendChild(mk("div","e",x.no+". "+(tf?"True or False: ":"")+d[0]));
+    r.appendChild(mk("div","a",tf?d[2]:AR[x.no][0]));
+    r.appendChild(mk("div","w","✗ اخترت: "+x.o.t+" — "+x.o.a));
+    r.appendChild(mk("div","x w",x.o.y));
+    r.appendChild(mk("div","g","✓ الصحيح: "+R.t+" — "+R.a));
+    r.appendChild(mk("div","x","الشرح: "+d[3]));
+    app.appendChild(r);
+  });
+  window.scrollTo(0,0);
+}
+start(false);
+</script>
+</body>
+</html>
