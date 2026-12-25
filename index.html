@@ -142,12 +142,12 @@ function opts(no){
   return shuf([R,{t:d[4],y:d[5],a:A[1]},{t:d[6],y:d[7],a:A[2]},{t:d[8],y:d[9],a:A[3]}]);
 }
 function start(sq){order=[...Array(D.length).keys()].map(i=>i+1);if(sq)order=shuf(order);idx=0;score=0;log=[];render()}
-function top(left,right){const t=mk("div","top");t.appendChild(mk("span","",left));t.appendChild(mk("span","",right));return t}
+function topRow(left,right){const t=mk("div","top");t.appendChild(mk("span","",left));t.appendChild(mk("span","",right));return t}
 function render(){
   const app=$("app");app.innerHTML="";const N=order.length;
   if(idx>=N)return finish();
   const no=order[idx],d=D[no-1],tf=d.length===6,os=opts(no);
-  app.appendChild(top("Question "+(idx+1)+" / "+N+" — السؤال "+(idx+1)+" من "+N,"Score — "+score+" :النتيجة"));
+  app.appendChild(topRow("Question "+(idx+1)+" / "+N+" — السؤال "+(idx+1)+" من "+N,"Score — "+score+" :النتيجة"));
   const bar=mk("div","bar"),fill=mk("i");fill.style.width=(idx/N*100)+"%";bar.appendChild(fill);app.appendChild(bar);
   app.appendChild(mk("div","qe",(idx+1)+". "+(tf?"True or False: ":"")+d[0]));
   app.appendChild(mk("div","qa",tf?"صح أم خطأ: "+d[2]:AR[no][0]));
@@ -165,7 +165,7 @@ function render(){
 }
 function finish(){
   const app=$("app"),N=order.length;app.innerHTML="";
-  app.appendChild(top("Finished — انتهى الاختبار","Score — "+score+" / "+N));
+  app.appendChild(topRow("Finished — انتهى الاختبار","Score — "+score+" / "+N));
   const bar=mk("div","bar"),fill=mk("i");fill.style.width="100%";bar.appendChild(fill);app.appendChild(bar);
   app.appendChild(mk("div","big",Math.round(score/N*100)+"%"));
   app.appendChild(mk("div","sub","النتيجة: "+score+" من "+N));
